@@ -2,58 +2,56 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Formulaire de modification de segment</title>
+    <title>Formulaire Segment</title>
 </head>
 <body>
-    <div th:fragment="content">
+<div th:fragment="content">
+    <h1 class="mb-4" th:text="${client.id == null ? 'Nouveau segment' : 'Modifier segment'}">Formulaire Segment</h1>
 
-        <h1 class="mb-4" th:text="${client.id == null ? 'Ajouter un segment ' : 'Modifier un segment '}">Formulaire segment</h1>
-        
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title" th:text="${client.id == null ? 'Ajouter un segment ' : 'Modifier un segment: ' + client.nom}">Détails de segment</h5>
-            </div>
-            <div class="card-body">
+    <div class="card">
 
-                <form th:action="@{/templates/clients}" th:object="${client}" method="post">
+        <div class="card-header">
+            <h5 class="card-title" th:text="${client.id == null ? 'Nouveau segment' : 'Modifier segment'}">Détails segment</h5>
+        </div>
 
-                    <input type="hidden" th:field="*{id}" />
-                    
-                    <div class="mb-3">
-                        <label for="nom" class="form-label">Libellé du segment</label>
-                        <input type="text" class="form-control" id="nom" th:field="*{nom}" required />
-                    </div>
-                    
-<!--                    <div class="mb-3">
-                        <label for="matricule" class="form-label">Description du segment</label>
-                        <input type="text" class="form-control" id="matricule" th:field="*{matricule}" required />
-                    </div>-->
-                    
-                    <!--
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Segment</label>
-                        <input type="email" class="form-control" id="email" th:field="*{email}" required />
-                    </div>
-                    -->
+        <div class="card-body">
+            <form th:action="@{/clients}" th:object="${client}" method="post">
 
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Segment</label>
-                        <textarea  rows="10" class="form-control" id="email" th:text="*{email}"
-                                  placeholder="Contenu du segment"></textarea>
-                    </div>
-                    
-<!--                    <div class="mb-3">
-                        <label for="phone" class="form-label">Phone</label>
-                        <input type="text" class="form-control" id="phone" th:field="*{phone}" required />
-                    </div>
-                    -->
-                    <div class="d-flex justify-content-between">
-                        <a th:href="@{/templates/clients}" class="btn btn-secondary">Cancel</a>
-                        <button type="submit" class="btn btn-primary">Save</button>
-                    </div>
-                </form>
-            </div>
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="nom" th:field="*{nom}" required />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Segment</label>
+                    <textarea  rows="10" class="form-control" id="email" th:field="*{email}"
+                               placeholder="Contenu du segment"  required ></textarea>
+                </div>
+<!--
+                <div class="mb-3">
+                    <label for="matricule" class="form-label">Matricule</label>
+                    <input type="text" class="form-control" id="matricule" th:field="*{matricule}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" th:field="*{email}" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone</label>
+                    <input type="text" class="form-control" id="phone" th:field="*{phone}" required />
+                </div>
+-->
+
+                <div class="d-flex justify-content-between">
+                    <a th:href="@{/clients}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
         </div>
     </div>
+</div>
 </body>
 </html>
