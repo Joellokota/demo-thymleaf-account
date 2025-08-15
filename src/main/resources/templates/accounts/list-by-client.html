@@ -9,7 +9,7 @@
         <h1 class="mb-4">Accounts for Client: <span th:text="${client.nom}">Client Name</span></h1>
         
         <div class="mb-3">
-            <a th:href="@{/clients/{id}(id=${client.id})}" class="btn btn-secondary">Back to Client</a>
+            <a th:href="@{/templates/clients/{id}(id=${client.id})}" class="btn btn-secondary">Back to Client</a>
             <a th:href="@{/accounts/new}" class="btn btn-success">Add New Account</a>
         </div>
         

@@ -42,7 +42,7 @@
                             <td th:text="${account.rib}">FR76123456789</td>
                             <td>
                                 <a th:if="${account.client != null}" 
-                                   th:href="@{/clients/{id}(id=${account.client.id})}" 
+                                   th:href="@{/templates/clients/{id}(id=${account.client.id})}"
                                    th:text="${account.client.nom}">John Doe</a>
                                 <span th:if="${account.client == null}">No Client</span>
                             </td>
