@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Form</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <h1 class="mb-4" th:text="${account.id == null ? 'Add New Account' : 'Edit Account'}">Account Form</h1>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title" th:text="${account.id == null ? 'New Account' : 'Edit Account: ' + account.libelle}">Account Details</h5>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/accounts}" th:object="${account}" method="post">
+                    <input type="hidden" th:field="*{id}" />
+                    
+                    <div class="mb-3">
+                        <label for="libelle" class="form-label">Libelle</label>
+                        <input type="text" class="form-control" id="libelle" th:field="*{libelle}" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="numero" class="form-label">Numero</label>
+                        <input type="text" class="form-control" id="numero" th:field="*{numero}" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="rib" class="form-label">RIB</label>
+                        <input type="text" class="form-control" id="rib" th:field="*{rib}" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="client" class="form-label">Client</label>
+                        <select class="form-select" id="client" th:field="*{client}" required>
+                            <option value="">-- Select Client --</option>
+                            <option th:each="client : ${clients}" 
+                                    th:value="${client.id}" 
+                                    th:text="${client.nom + ' (' + client.matricule + ')'}">
+                                John Doe (MAT123)
+                            </option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a th:href="@{/accounts}" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
